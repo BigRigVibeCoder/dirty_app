@@ -126,7 +126,9 @@ documents:
       NASA/JPL-grade polyglot coding standard for Python, C/C++, and
       React/TypeScript. NASA Power of 10 backbone, MISRA C:2025, DO-178C
       code review mandates, dead code prohibition, boundary conditions,
-      static analysis profiles, and Disaster-Readability Principle.
+      incident-readability enhancements (inline ADRs, panic breadcrumbs),
+      WCAG 2.1 AA accessibility, data-testid testability, static analysis
+      profiles, and Disaster-Readability Principle.
 
   - id: GOV-004
     path: 10_GOVERNANCE/GOV-004_ErrorHandlingProtocol.md
