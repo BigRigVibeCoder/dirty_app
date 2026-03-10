@@ -145,3 +145,62 @@ agents:
     description: "Agent workflow definitions, task orchestration"
   - tag: prompt-engineering
     description: "System prompts, persona definitions"
+
+# ── Training & Education ─────────────────────────────────────────────────────────
+training:
+  - tag: training
+    description: "Training programs, educational materials, student exercises"
+  - tag: curriculum
+    description: "Course structure, lesson plans, learning objectives"
+  - tag: lab
+    description: "Hands-on lab exercises, practical walkthroughs"
+  - tag: exercise
+    description: "Student exercises, practice activities"
+  - tag: demo
+    description: "Demo applications, live demonstrations"
+  - tag: presentation
+    description: "Slide decks, talks, visual presentations"
+  - tag: slides
+    description: "PowerPoint or slide content outlines"
+  - tag: paradigm-shift
+    description: "Content about the developer-to-architect transformation"
+
+# ── Sales & Business Development ────────────────────────────────────────────────
+business:
+  - tag: sales
+    description: "Sales strategy, client pitches, revenue generation"
+  - tag: strategy
+    description: "Business strategy, market positioning, competitive analysis"
+  - tag: business-development
+    description: "BD activities, pipeline growth, client acquisition"
+  - tag: communication
+    description: "Client communication, email threads, meeting notes"
+  - tag: engagement
+    description: "Client engagement records, project relationships"
+  - tag: email-draft
+    description: "Draft emails and correspondence for review"
+
+# ── Tools & Platforms ──────────────────────────────────────────────────────────
+tools:
+  - tag: antigravity
+    description: "Google Antigravity IDE, configuration, workflows"
+  - tag: darkgravity
+    description: "DarkGravity multi-model swarm engine"
+  - tag: tailscale
+    description: "Tailscale mesh VPN setup and usage"
+  - tag: nomachine
+    description: "NoMachine remote desktop setup and usage"
+  - tag: vm
+    description: "Virtual machine creation, configuration, management"
+  - tag: setup
+    description: "Installation and setup procedures"
+  - tag: sightsource
+    description: "Sightsource, LLC client-specific context"
+  - tag: agentic-development
+    description: "Agentic development methodology, AI-directed coding"
+  - tag: specification
+    description: "Technical specifications, detailed requirements"
+  - tag: web-app
+    description: "Web application projects, frontend/backend"
+  - tag: full-stack
+    description: "Full-stack development (frontend + backend + database)"
