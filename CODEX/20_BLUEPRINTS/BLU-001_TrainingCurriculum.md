@@ -6,7 +6,7 @@ status: APPROVED
 owner: architect
 agents: [all]
 tags: [training, curriculum, agentic-development, governance]
-related: [GOV-005, BLU-002, BLU-003, RUN-001, RUN-002, RUN-003, RES-001, RES-002]
+related: [GOV-005, BLU-002, BLU-003, RUN-001, RUN-002, RUN-003, RUN-004, RES-001, RES-002]
 created: 2026-03-06
 updated: 2026-03-09
 version: 3.1.0
@@ -125,32 +125,39 @@ version: 3.1.0
 
 ### Day 2 — "Cooking with Fire" (~4h) — Mar 27
 
-**Objective:** Students watch the instructor build a complete full-stack web app using agents — from research through deployment — without writing a single line of code. No pre-testing. Live, raw, warts and all.
+**Objective:** Students participate in building a complete full-stack web app with agents — from research through deployment. Uses the **"Sous Chef" model**: students craft the prompts, instructor executes. Live, raw, warts and all. Checkpoint commits provide timeline insurance.
 
-| Block | Duration | Content |
-|:------|:---------|:--------|
-| **Demo App Intro** | 10 min | Introduce ServiceDesk Pro (client portal web app) — REF: BLU-002 |
-| **Template Fork** | 5 min | Fork `agentic_architect`, review CODEX structure |
-| **DarkGravity Research Swarm** | 25 min | Run research swarm: "Design a client portal web app" |
-| **Multi-Model Compare** | 15 min | Claude vs GPT vs Gemini on same prompt — strengths/weaknesses |
-| **Spec Generation** | 15 min | Agent writes project spec + feature specs (EVO-001, EVO-002) |
-| **Branch Creation** | 5 min | Create `feat/EVO-001-backend-api` + `feat/EVO-002-frontend-ui` |
-| **Parallel Agent Sprints** | 45 min | Agent #1 builds FastAPI backend, Agent #2 builds React frontend (2 terminals) |
-| **Course Correction** | 10 min | Show how to redirect agents mid-sprint (GOV-005 checkpoints) |
-| **Testing Phase** | 15 min | Agent runs static analysis → unit tests → integration per GOV-002 |
-| **Merge & Ship** | 15 min | PR summary → review → squash merge → integration → run both servers |
-| **Live Walkthrough** | 15 min | Add a client, create a ticket, complete it, generate invoice |
-| **Debrief** | 10 min | "We built this without writing code. Day 3 you start building yours." |
+**Collaboration Model:** Sous Chef — students drive prompts, instructor executes. See RUN-004 for detailed facilitation notes.
+
+| Block | Duration | Content | Engagement |
+|:------|:---------|:--------|:-----------|
+| **Demo App Intro** | 10 min | Introduce ServiceDesk Pro (BLU-002) | Set ground rules: "You write the prompts, I type them" |
+| **Template Fork** | 5 min | Fork `agentic_architect`, review CODEX structure | Students identify governance docs in the repo |
+| **DarkGravity Research Swarm** | 25 min | Run research swarm: "Design a client portal web app" | 🔮 Predict: "What will the swarm disagree about?" |
+| **Multi-Model Compare** | 15 min | Same prompt → Claude vs GPT vs Gemini | 🧪 Micro-Lab: 3 teams own 3 models, each presents 1-min verdict |
+| **Spec Generation** | 15 min | Agent writes project spec + feature specs (EVO-001, EVO-002) | 🍳 Sous Chef: room dictates the spec prompt |
+| **Branch Creation** | 5 min | Create `feat/EVO-001-backend-api` + `feat/EVO-002-frontend-ui` | Checkpoint 2 committed |
+| **Parallel Agent Sprints** | 45 min | Agent #1: FastAPI backend, Agent #2: React frontend (2 terminals) | 🍳 Sous Chef: students draft prompts; 🔮 Predict: "How many endpoints?" |
+| **Course Correction** | 10 min | Redirect agents mid-sprint (GOV-005 checkpoints) | Show what happens with vague vs precise governance references |
+| **Testing Phase** | 15 min | Static analysis → unit tests → integration per GOV-002 | 🔮 Predict: "What will fail? Which test?" |
+| **Merge & Ship** | 15 min | PR summary → review → squash merge → integration → run both servers | Students vote: "Approve or reject this merge?" |
+| **Live Walkthrough** | 15 min | Add a client, create ticket, complete it, generate invoice | Students call out the steps |
+| **Debrief** | 10 min | "We built this without writing code. Day 3 you build yours." | Retro: "What surprised you about the prompts?" |
+
+**Checkpoint Commits (Timeline Insurance):**
+- CP-0: Empty template with CODEX → CP-1: After research output → CP-2: After spec generation → CP-3: Backend API working → CP-4: Frontend working → CP-5: Integrated + tests passing
+- If any phase runs long, instructor skips ahead to next checkpoint: *"In the interest of time, let me show you what the agent produced."*
+- See RUN-004 §3.3 for full checkpoint plan and escalation tiers.
 
 **Key Messages:**
 - "The Architect never writes code. The Architect directs, reviews, approves."
-- "Governance + protocols = agents that stay in line. Without it, chaos."
-- "Notice I challenged the agent three times. That's the job."
+- "Notice what happened when the prompt was vague? The agent built the wrong thing. Prompt quality IS your job."
+- "Governance is the difference between a toy and production code."
 - "This app could be reskinned and sold to a client tomorrow."
 
-**Materials:** BLU-002, DarkGravity repo, instructor VM with Node.js + Python pre-installed
+**Materials:** BLU-002, RUN-004 (instructor guide), DarkGravity repo, instructor VM with Node.js + Python pre-installed, checkpoint commits pre-built
 
-**Afternoon (independent):** Students explore Antigravity on their laptops. Try agent prompts. Come back tomorrow ready to build.
+**Afternoon (independent):** Students explore Antigravity on their laptops. Try agent prompts using what they learned about prompt quality today. Come back Day 3 ready to build.
 
 ---
 
@@ -245,7 +252,8 @@ version: 3.1.0
 - [ ] RUN-003 lab exercise printed for students
 - [ ] DarkGravity installed and tested on instructor VM
 - [ ] BLU-003 sales strategy document drafted for Day 5 discussion
-- [ ] Backup: pre-built checkpoint commits for demo app (if live demo runs long)
+- [ ] RUN-004 instructor guide printed and reviewed
+- [ ] Checkpoint commits (CP-0 through CP-5) pre-built and tagged on instructor VM
 
 ---
 

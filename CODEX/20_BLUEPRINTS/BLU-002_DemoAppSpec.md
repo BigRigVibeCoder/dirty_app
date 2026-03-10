@@ -6,7 +6,7 @@ status: APPROVED
 owner: architect
 agents: [coder, tester]
 tags: [demo, specification, web-app, training, full-stack]
-related: [BLU-001, BLU-003, GOV-003, GOV-005]
+related: [BLU-001, BLU-003, GOV-003, GOV-005, RUN-004]
 created: 2026-03-06
 updated: 2026-03-09
 version: 2.0.0
@@ -236,25 +236,28 @@ servicedesk-pro/
 
 ## 8. Demo Script (Day 2 Cooking Show Timeline)
 
-| Time | Action | What Audience Sees |
-|:-----|:-------|:-------------------|
-| 0:00 | Intro: "We're building a full-stack web app from nothing" | Empty project directory |
-| 0:05 | Fork template, review CODEX governance | Students see the rules agents follow |
-| 0:10 | DarkGravity research swarm: "Design a client portal" | Multi-model debate on architecture |
-| 0:25 | Agent writes project spec (this document, live) | Spec appearing in real time |
-| 0:35 | Create two branches, start Agent #1 on backend | FastAPI code streaming in terminal 1 |
-| 0:40 | Start Agent #2 on frontend | React components building in terminal 2 |
-| 1:00 | Agent #1 checkpoint: show API tests passing | Green test output, curl demos |
-| 1:15 | Agent #2 checkpoint: run frontend with mock data | Beautiful dark dashboard in browser |
-| 1:30 | Course correction: "That KPI card needs a sparkline" | Agent adjusts mid-sprint |
-| 1:45 | Both agents run test suites | Static analysis + unit tests |
-| 2:00 | Merge workflow: squash merge both branches | Clean git log |
-| 2:10 | Integration commit: wire frontend to real API | One small commit |
-| 2:15 | Run both servers, open browser | **Full working ServiceDesk Pro** |
-| 2:30 | Add a client, create a ticket, complete it, generate invoice | Live walkthrough |
-| 2:45 | Debrief: "We just built this without writing code. Tomorrow you do it." | 🎤 drop |
+> **Collaboration Model:** "Sous Chef" — students craft prompts, instructor executes. See RUN-004 for full facilitation guide.
 
-> **Buffer:** The timeline above is ~3 hours. Remaining time is Q&A and troubleshooting. If the build runs long, skip polish features and demonstrate the core flow.
+| Time | Action | What Audience Sees | Engagement | Checkpoint |
+|:-----|:-------|:-------------------|:-----------|:-----------|
+| 0:00 | Intro: "We're building a full-stack web app from nothing" | Empty project directory | Set ground rules: "You write the prompts, I type" | — |
+| 0:05 | Fork template, review CODEX governance | Students see the rules agents follow | Students identify GOV docs in the repo | CP-0 |
+| 0:10 | DarkGravity research swarm: "Design a client portal" | Multi-model debate on architecture | 🔮 Predict: "What will the models disagree about?" | — |
+| 0:25 | Show research output, discuss findings | Synthesized architecture recommendation | 🧪 Micro-Lab: 3 teams review 3 model outputs | CP-1 |
+| 0:35 | Agent writes project spec (this document, live) | Spec appearing in real time | 🍳 Sous Chef: room dictates the prompt | CP-2 |
+| 0:40 | Create two branches, start Agent #1 on backend | FastAPI code streaming in terminal 1 | 🍳 Sous Chef: students draft the backend prompt | — |
+| 0:45 | Start Agent #2 on frontend | React components building in terminal 2 | 🔮 Predict: "How many components?" | — |
+| 1:00 | Agent #1 checkpoint: show API tests passing | Green test output, curl demos | 🔮 Predict: "Which test fails first?" | CP-3 |
+| 1:15 | Agent #2 checkpoint: run frontend with mock data | Beautiful dark dashboard in browser | Students spot UI issues to fix | CP-4 |
+| 1:30 | Course correction: "That KPI card needs a sparkline" | Agent adjusts mid-sprint | Show vague vs precise governance reference | — |
+| 1:45 | Both agents run test suites | Static analysis + unit tests | 🔮 Predict: "Pass or fail?" | — |
+| 2:00 | Merge workflow: squash merge both branches | Clean git log | Students vote: "Approve or reject?" | — |
+| 2:10 | Integration commit: wire frontend to real API | One small commit | 🍳 Sous Chef: students write the integration prompt | — |
+| 2:15 | Run both servers, open browser | **Full working ServiceDesk Pro** | 🎉 | CP-5 |
+| 2:30 | Add a client, create a ticket, complete it, generate invoice | Live walkthrough | Students call out the steps | — |
+| 2:45 | Debrief: "We built this without writing code. Tomorrow you do it." | 🎤 drop | Retro: "What surprised you?" | — |
+
+> **Buffer:** The timeline above is ~3 hours. Remaining time is Q&A and troubleshooting. Checkpoint commits (CP-0 through CP-5) allow skipping ahead if any phase runs long. See RUN-004 §3.3 for escalation tiers.
 
 ---
 
@@ -265,9 +268,12 @@ servicedesk-pro/
 | npm/Node not on instructor VM | Pre-install Node.js + npm in VM setup |
 | CORS issues between frontend/backend | Agent configures CORS in FastAPI; Vite proxy as backup |
 | Agent writes non-responsive CSS | Spec explicitly requires dark theme; provide reference screenshots |
-| Build takes longer than expected | Core features only; polish features are optional |
+| Build takes longer than expected | Checkpoint commits allow skipping ahead; see RUN-004 §3.3 escalation tiers |
 | SQLite concurrency issues | Single-user demo — not a concern |
 | Agent doesn't know FastAPI well | FastAPI is well-represented in training data; fallback to Flask |
+| Students give vague/bad prompts | That's the lesson — show the bad output, explain why, improve the prompt live |
+| Timeline blown by 30+ min | Skip to next checkpoint commit; teach "an architect knows when to skip ahead" |
+| Agent produces errors during live demo | Use as teaching moment; show GOV-doc reference recovery pattern |
 
 ---
 
