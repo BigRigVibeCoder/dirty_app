@@ -29,6 +29,38 @@ CODEX/
 2. **Filter** by `tags`, `type`, `status`, or `agents` field
 3. **Read** only the docs that match your current task
 
+## DarkGravity Swarm Engine
+
+This template includes workflows for the **DarkGravity multi-agent swarm engine** — a team of 4 AI agents (Researcher → Architect → Coder → Tester) with adversarial review.
+
+### Quick Start
+
+If DarkGravity is not yet installed on this machine, run `/darkgravity_setup` first (one-time, ~2 min).
+
+### Available Workflows
+
+| Command | What It Does |
+|:--|:--|
+| `/darkgravity_setup` | One-time bootstrap — clone engine, create venv, configure API keys |
+| `/darkgravity_research` | Run the research swarm on a topic or documents |
+| `/darkgravity_architect` | Generate a task backlog / architecture spec |
+| `/darkgravity_coder` | Generate and test code (coder + tester fix loop) |
+| `/darkgravity_swarm` | Run the full 4-stage pipeline end-to-end |
+
+### Configuration
+
+- **Engine location**: `$DARKGRAVITY_HOME` (default: `~/.darkgravity-engine/`)
+- **API keys**: `$DARKGRAVITY_HOME/.env`
+
+## Testing
+
+| Command | What It Does |
+|:--|:--|
+| `/test` | Run all applicable GOV-002 tiers (auto-detect stack) |
+| `/test static` | Run only static analysis |
+| `/test unit` | Run unit tests + coverage |
+| `/test --safety` | Run all tiers with safety-critical thresholds |
+
 ## Rules
 
 1. **Read `10_GOVERNANCE/` first** — these are the laws. Follow them.

@@ -1,0 +1,145 @@
+---
+id: RUN-DG-001
+title: "DarkGravity Setup & Recovery Guide"
+type: runbook
+status: active
+version: "1.0.0"
+created: "2026-03-10"
+tags: [darkgravity, setup, recovery, swarm]
+agents: [coder, researcher, architect]
+related: []
+---
+
+# DarkGravity Setup & Recovery Guide
+
+> Everything you need to install, configure, troubleshoot, and recover DarkGravity.
+
+## 1. What Is DarkGravity?
+
+A multi-agent swarm engine providing 4 AI agents (Researcher → Architect → Coder → Tester), each reviewed by a 4-persona adversarial swarm. It runs as a CLI tool invoked from agent workflows.
+
+**Repo**: https://github.com/BigRigVibeCoder/darkgravity
+
+## 2. Requirements
+
+- **Python 3.11+** (`python3 --version`)
+- **Git** (`git --version`)
+- **Google AI Studio API key** (free): https://aistudio.google.com/apikey
+- ~500MB disk for venv + dependencies
+
+## 3. Fresh Install
+
+```bash
+# 1. Clone the engine
+DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
+git clone https://github.com/BigRigVibeCoder/darkgravity.git "$DARKGRAVITY_HOME"
+
+# 2. Create venv and install
+python3 -m venv "$DARKGRAVITY_HOME/.venv"
+"$DARKGRAVITY_HOME/.venv/bin/pip" install --upgrade pip
+"$DARKGRAVITY_HOME/.venv/bin/pip" install -e "$DARKGRAVITY_HOME"
+
+# 3. Configure API keys
+cat > "$DARKGRAVITY_HOME/.env" << 'EOF'
+DG_GOOGLE_AI_API_KEY=YOUR_KEY_HERE
+# DG_OPENROUTER_API_KEY=sk-or-v1-...  # optional paid fallback
+EOF
+
+# 4. Verify
+"$DARKGRAVITY_HOME/.venv/bin/python3" -c \
+  "from darkgravity.engine.pipeline import Pipeline; print('OK')"
+```
+
+## 4. Shell Configuration
+
+Add to `~/.bashrc` (or `~/.zshrc`):
+
+```bash
+export DARKGRAVITY_HOME=/path/to/your/darkgravity
+```
+
+Default location if unset: `~/.darkgravity-engine/`
+
+## 5. Quick Verify
+
+```bash
+# Engine exists?
+ls "$DARKGRAVITY_HOME/bin/run_pipeline.sh"
+
+# Python import works?
+"$DARKGRAVITY_HOME/.venv/bin/python3" -c \
+  "from darkgravity.engine.pipeline import Pipeline; print('OK')"
+
+# CLI works?
+bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
+  --request "Hello world test" \
+  --project /tmp --stages researcher --json
+```
+
+## 6. Troubleshooting
+
+### ModuleNotFoundError
+```bash
+cd "$DARKGRAVITY_HOME" && .venv/bin/pip install -e .
+```
+
+### API Key Errors
+```bash
+cat "$DARKGRAVITY_HOME/.env"       # check keys are set
+# Test Google AI key directly:
+curl "https://generativelanguage.googleapis.com/v1/models?key=YOUR_KEY"
+```
+
+### venv Corrupted / Python Version Mismatch
+```bash
+rm -rf "$DARKGRAVITY_HOME/.venv"
+python3 -m venv "$DARKGRAVITY_HOME/.venv"
+"$DARKGRAVITY_HOME/.venv/bin/pip" install --upgrade pip
+"$DARKGRAVITY_HOME/.venv/bin/pip" install -e "$DARKGRAVITY_HOME"
+```
+
+### Stale Code (need latest from GitHub)
+```bash
+cd "$DARKGRAVITY_HOME"
+git pull origin main
+.venv/bin/pip install -e .
+```
+
+## 7. Nuclear Recovery (Full Wipe & Reinstall)
+
+If everything is broken beyond repair:
+
+```bash
+# Backup API keys first
+cp "$DARKGRAVITY_HOME/.env" /tmp/darkgravity_env_backup
+
+# Wipe
+rm -rf "$DARKGRAVITY_HOME"
+
+# Reinstall (steps from Section 3)
+git clone https://github.com/BigRigVibeCoder/darkgravity.git "$DARKGRAVITY_HOME"
+python3 -m venv "$DARKGRAVITY_HOME/.venv"
+"$DARKGRAVITY_HOME/.venv/bin/pip" install --upgrade pip
+"$DARKGRAVITY_HOME/.venv/bin/pip" install -e "$DARKGRAVITY_HOME"
+
+# Restore keys
+cp /tmp/darkgravity_env_backup "$DARKGRAVITY_HOME/.env"
+```
+
+## 8. Available Slash Commands
+
+| Command | What It Does |
+|:--|:--|
+| `/darkgravity_setup` | Automated version of this guide |
+| `/darkgravity_research` | Research swarm on a topic |
+| `/darkgravity_architect` | Generate architecture / task backlog |
+| `/darkgravity_coder` | Code generation + test fix loop |
+| `/darkgravity_swarm` | Full 4-stage pipeline |
+
+## 9. Cost & Performance
+
+- **Free tier** (Google AI Studio): $0.00 per run
+- **Paid fallback** (OpenRouter): ~$0.01-$0.10 per run
+- **Research stage**: ~30-60 seconds
+- **Full pipeline**: ~5-15 minutes
+- **Each stage**: 4-persona adversarial review (16 LLM calls per stage)
