@@ -8,8 +8,8 @@ agents: [all]
 tags: [documentation, standards, naming, frontmatter, templates, governance]
 related: []
 created: 2026-03-04
-updated: 2026-03-04
-version: 2.0.0
+updated: 2026-03-13
+version: 2.1.0
 ---
 
 > **BLUF:** NASA/JPL-grade documentation standard for all projects. All docs must use YAML frontmatter, BLUF-first writing, and follow the Indexed Decimal folder structure. Enforces change control (NPR 7150.2D), peer review gates, requirements traceability (DO-178C §6.4), and formal retention/archival policies. Documentation is a first-class deliverable — not an afterthought.
@@ -46,6 +46,30 @@ CODEX/
 - **Numbers 00–90** in increments of 10, leaving room for future areas
 - **One area, one purpose** — no duplicate numbers, no overlapping scope
 - **90 is always Archive** — the graveyard for deprecated docs
+
+### 1.2 Domain Interpretation Guide
+
+> 🧠 **Plain English:** The folder categories are **abstract organizational patterns**, not software-specific labels. Agents map them to the project's domain. Humans never interact with the raw CODEX — agents produce output artifacts (PDF, PowerPoint, Excel) on request.
+
+The CODEX is **agent-authored infrastructure** — think of it as source code, not a user manual. The numbered areas and category codes are universal patterns that adapt to any domain:
+
+| Area | Abstract Purpose | 🔧 Engineering | 💼 Sales / Business | 📚 Training / Education | 🏢 Consulting |
+|:-----|:----------------|:---------------|:-------------------|:-----------------------|:-------------|
+| `10_GOVERNANCE` | **Rules & standards** | Coding standards, ADRs | Sales policies, comp plans, territory rules | Course governance, grading rubrics, academic integrity | Engagement standards, methodology frameworks |
+| `20_BLUEPRINTS` | **Plans & designs** | API specs, system designs | Account plans, proposals, deal structures | Curriculum design, lesson plans, learning objectives | Solution architectures, client deliverable specs |
+| `30_RUNBOOKS` | **How-to procedures** | Deployment guides, debug runbooks | Sales playbooks, call scripts, onboarding SOPs | Instructor guides, facilitation SOPs, lab setup | Implementation playbooks, workshop facilitation guides |
+| `40_VERIFICATION` | **Quality & validation** | Test plans, QA reports | Pipeline audits, forecast reviews, win/loss analysis | Assessment rubrics, quiz banks, evaluation criteria | Quality reviews, deliverable acceptance criteria |
+| `50_DEFECTS` | **Problems & fixes** | Bug reports, RCAs | Lost deal post-mortems, churn RCAs, complaint logs | Student feedback, course corrections, content errata | Risk registers, issue logs, lessons learned |
+| `60_EVOLUTION` | **Growth & change** | Feature specs, roadmaps | Territory expansion plans, new product launches | Curriculum updates, new module proposals | Scope change requests, follow-on opportunity briefs |
+| `70_RESEARCH` | **Discovery & analysis** | Whitepapers, POCs | Market research, competitive intel, industry reports | Pedagogical research, benchmarking studies | Discovery findings, current-state assessments |
+
+#### 1.2.1 Rules for Domain Mapping
+
+1. **Empty folders are fine** — not every project uses every category (same as an empty `tests/` directory)
+2. **Agents infer domain context** from the project's `context.md` or initial instructions
+3. **Category codes stay the same** — `GOV`, `BLU`, `DEF`, etc. are universal. The *content meaning* adapts, not the code
+4. **Output format is decoupled from storage** — agents store as Markdown internally, produce PDF/PPTX/XLSX on human request
+5. **When in doubt, use the abstract purpose** column to determine where a document belongs
 
 ---
 
