@@ -63,6 +63,12 @@ development:
     description: "Coding practices, code style, implementation patterns"
   - tag: governance
     description: "Governance protocols, compliance, organizational standards"
+  - tag: gov:security
+    description: "Security protocols, VM sandboxing, baseline configurations"
+  - tag: gov:data
+    description: "Data governance, LLM boundary rules, PII handling"
+  - tag: gov:prompt
+    description: "Prompt injection resistance, system prompt versioning"
   - tag: quality
     description: "Code quality, review standards, quality metrics"
   - tag: safety

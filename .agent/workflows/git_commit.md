@@ -45,7 +45,18 @@ If the output does not match your expected project root, navigate there first.
 git status
 ```
 
-### 2a. Junk File Check
+### 2a. Run Compliance Gate
+
+If the project has an active compliance engine hook, run it **before** reviewing the diff:
+
+```bash
+# Run the compliance check on staged files
+bash bin/compliance_check.sh
+```
+
+If the compliance script fails, **STOP**. Resolve the errors (e.g., missing tags, exposed secrets) before continuing.
+
+### 2b. Junk File Check
 
 Verify NONE of these patterns appear in the changelist:
 
