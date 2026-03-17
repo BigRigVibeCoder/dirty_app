@@ -29,3 +29,7 @@ build/
 tmp/
 .tmp/
 *.pdf
+.darkgravity/
+
+# DarkGravity — machine-local engine path config (never commit)
+.agent/darkgravity.conf

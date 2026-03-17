@@ -7,8 +7,9 @@ description: Run DarkGravity research swarm on a topic or attached documents
 
 1. Resolve the DarkGravity engine location:
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
-test -f "$DARKGRAVITY_HOME/bin/run_pipeline.sh" && echo "ENGINE_READY" || echo "ENGINE_MISSING"
+PROJECT_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+source "$PROJECT_ROOT/bin/resolve_darkgravity.sh" \
+  && echo "ENGINE_READY: $DARKGRAVITY_HOME" || echo "ENGINE_MISSING"
 ```
 
 If `ENGINE_MISSING`, tell the user to run `/darkgravity_setup` first, then stop.
@@ -20,7 +21,6 @@ If `ENGINE_MISSING`, tell the user to run `/darkgravity_setup` first, then stop.
 
 4. Run the research swarm via the CLI runner:
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --request "RESEARCH_TOPIC_HERE" \
   --project "TARGET_PROJECT_PATH" \
@@ -53,7 +53,6 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 
 ### Basic research
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --request "Research quantum error correction breakthroughs in 2026" \
   --project /home/user/Documents/my-project \
@@ -62,7 +61,6 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 
 ### Research with web search and output file
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --request "Research latest vLLM performance benchmarks" \
   --project /home/user/Documents/my-project \
@@ -75,7 +73,6 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 
 ### Budget research with cheap config
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --config config/darkgravity_cheap.yaml \
   --request "Survey edge deployment frameworks" \
@@ -92,6 +89,7 @@ Use `--report` to generate a trace report showing token usage, model cascades, a
 ## Troubleshooting
 
 - If `ENGINE_MISSING`: run `/darkgravity_setup` first
+- To update the engine path: edit `.agent/darkgravity.conf` with the correct path
 - If "ModuleNotFoundError": run `cd "$DARKGRAVITY_HOME" && .venv/bin/pip install -e .`
 - If API key errors: check `$DARKGRAVITY_HOME/.env`
 - If `--web-search` fails: run `cd "$DARKGRAVITY_HOME" && .venv/bin/pip install -e ".[web]"`

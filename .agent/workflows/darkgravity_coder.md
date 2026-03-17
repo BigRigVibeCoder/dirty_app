@@ -7,8 +7,9 @@ description: Run DarkGravity coder+tester stages to generate and test code
 
 1. Resolve the DarkGravity engine location:
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
-test -f "$DARKGRAVITY_HOME/bin/run_pipeline.sh" && echo "ENGINE_READY" || echo "ENGINE_MISSING"
+PROJECT_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+source "$PROJECT_ROOT/bin/resolve_darkgravity.sh" \
+  && echo "ENGINE_READY: $DARKGRAVITY_HOME" || echo "ENGINE_MISSING"
 ```
 
 If `ENGINE_MISSING`, tell the user to run `/darkgravity_setup` first, then stop.
@@ -17,7 +18,6 @@ If `ENGINE_MISSING`, tell the user to run `/darkgravity_setup` first, then stop.
 
 3. Run the coder+tester stages:
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --request "CODING_REQUEST_HERE" \
   --project "TARGET_PROJECT_PATH" \
@@ -61,7 +61,6 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 
 ### Basic coding request
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --request "Implement the login endpoint from the architect spec" \
   --project /home/user/Documents/my-project \
@@ -70,7 +69,6 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 
 ### Complex task with verbose debugging and trace report
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --request "Refactor the data layer to use repository pattern" \
   --project /home/user/Documents/my-project \
@@ -92,6 +90,7 @@ Use `--report` to generate a trace report showing token usage, model cascades, a
 ## Troubleshooting
 
 - If `ENGINE_MISSING`: run `/darkgravity_setup` first
+- To update the engine path: edit `.agent/darkgravity.conf` with the correct path
 - If "ModuleNotFoundError": run `cd "$DARKGRAVITY_HOME" && .venv/bin/pip install -e .`
 - If API key errors: check `$DARKGRAVITY_HOME/.env`
 - If fix loop exhausted: increase `--max-fix-attempts` or simplify the request

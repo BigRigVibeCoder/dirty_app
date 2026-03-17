@@ -7,8 +7,9 @@ description: Run the full DarkGravity 4-agent swarm pipeline (Researcher → Arc
 
 1. Resolve the DarkGravity engine location:
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
-test -f "$DARKGRAVITY_HOME/bin/run_pipeline.sh" && echo "ENGINE_READY" || echo "ENGINE_MISSING"
+PROJECT_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+source "$PROJECT_ROOT/bin/resolve_darkgravity.sh" \
+  && echo "ENGINE_READY: $DARKGRAVITY_HOME" || echo "ENGINE_MISSING"
 ```
 
 If `ENGINE_MISSING`, tell the user to run `/darkgravity_setup` first, then stop.
@@ -18,7 +19,6 @@ If `ENGINE_MISSING`, tell the user to run `/darkgravity_setup` first, then stop.
 
 3. Run the full 4-stage pipeline:
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --request "FULL_REQUEST_HERE" \
   --project "TARGET_PROJECT_PATH" \
@@ -67,7 +67,6 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 
 ### Basic full pipeline
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --request "Add JWT authentication to the Express API" \
   --project /home/user/Documents/my-express-app \
@@ -76,7 +75,6 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 
 ### Full pipeline with web search, report, and output
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --request "Implement a caching layer using Redis best practices" \
   --project /home/user/Documents/my-project \
@@ -89,7 +87,6 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 
 ### Budget run with cheap config
 ```bash
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --config config/darkgravity_cheap.yaml \
   --request "Add input validation to all API endpoints" \
@@ -106,6 +103,7 @@ Use `--report` to generate a trace report showing token usage, model cascades, a
 ## Troubleshooting
 
 - If `ENGINE_MISSING`: run `/darkgravity_setup` first
+- To update the engine path: edit `.agent/darkgravity.conf` with the correct path
 - If "ModuleNotFoundError": run `cd "$DARKGRAVITY_HOME" && .venv/bin/pip install -e .`
 - If API key errors: check `$DARKGRAVITY_HOME/.env`
 - If timeout: increase `--max-fix-attempts` or run individual stages

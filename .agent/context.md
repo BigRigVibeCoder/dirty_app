@@ -49,7 +49,8 @@ If DarkGravity is not yet installed on this machine, run `/darkgravity_setup` fi
 
 ### Configuration
 
-- **Engine location**: `$DARKGRAVITY_HOME` (default: `~/.darkgravity-engine/`)
+- **Engine location**: `.agent/darkgravity.conf` (written by `/darkgravity_setup`; gitignored, machine-local)
+- **Resolver**: `bin/resolve_darkgravity.sh` — sourced by every workflow; auto-finds the clone in priority order (conf file → env var → sibling dirs → `~/.darkgravity-engine/`)
 - **API keys**: `$DARKGRAVITY_HOME/.env`
 
 ## Testing

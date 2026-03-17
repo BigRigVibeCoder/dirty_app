@@ -20,18 +20,38 @@ A multi-agent swarm engine providing 4 AI agents (Researcher → Architect → C
 
 **Repo**: https://github.com/BigRigVibeCoder/darkgravity
 
-## 2. Requirements
+## 2. How This Template Finds DarkGravity
+
+The template uses a **two-piece discovery mechanism** so you never need to set env vars manually:
+
+| File | Purpose |
+|:--|:--|
+| `bin/resolve_darkgravity.sh` | Sourced by every workflow; finds the engine in priority order |
+| `.agent/darkgravity.conf` | Machine-local, gitignored; stores `DARKGRAVITY_HOME=/path/to/clone` |
+
+**Priority order** (first match wins):
+1. `.agent/darkgravity.conf` — written by `/darkgravity_setup`, most reliable
+2. `$DARKGRAVITY_HOME` env var — power-user override
+3. Sibling directory search — `../darkgravity`, `~/Documents/darkgravity`, etc.
+4. `~/.darkgravity-engine/` — legacy fallback
+
+To **reset** the path: edit `.agent/darkgravity.conf` with the correct path.
+To **override** for one session: `export DARKGRAVITY_HOME=/new/path` before running.
+
+## 3. Requirements
 
 - **Python 3.11+** (`python3 --version`)
 - **Git** (`git --version`)
 - **Google AI Studio API key** (free): https://aistudio.google.com/apikey
 - ~500MB disk for venv + dependencies
 
-## 3. Fresh Install
+## 4. Fresh Install
+
+The easiest way is to run `/darkgravity_setup` — it auto-discovers an existing clone and saves the path. For a manual install:
 
 ```bash
-# 1. Clone the engine
-DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
+# 1. Clone next to your project (sibling dir is auto-detected)
+DARKGRAVITY_HOME="$(dirname $(git rev-parse --show-toplevel))/darkgravity"
 git clone https://github.com/BigRigVibeCoder/darkgravity.git "$DARKGRAVITY_HOME"
 
 # 2. Create venv and install
@@ -45,26 +65,32 @@ DG_GOOGLE_AI_API_KEY=YOUR_KEY_HERE
 # DG_OPENROUTER_API_KEY=sk-or-v1-...  # optional paid fallback
 EOF
 
-# 4. Verify
+# 4. Save path to template config (no shell profile changes needed)
+echo "DARKGRAVITY_HOME=$DARKGRAVITY_HOME" > .agent/darkgravity.conf
+
+# 5. Verify
 "$DARKGRAVITY_HOME/.venv/bin/python3" -c \
   "from darkgravity.engine.pipeline import Pipeline; print('OK')"
 ```
 
-## 4. Shell Configuration
+## 5. Shell Configuration (Optional)
 
-Add to `~/.bashrc` (or `~/.zshrc`):
+No shell profile changes are required. The `.agent/darkgravity.conf` file persists the path.
+
+If you prefer a global override, add to `~/.bashrc` (or `~/.zshrc`):
 
 ```bash
 export DARKGRAVITY_HOME=/path/to/your/darkgravity
 ```
 
-Default location if unset: `~/.darkgravity-engine/`
+The env var takes priority over `.agent/darkgravity.conf`.
 
-## 5. Quick Verify
+## 6. Quick Verify
 
 ```bash
-# Engine exists?
-ls "$DARKGRAVITY_HOME/bin/run_pipeline.sh"
+# Resolver finds the engine?
+PROJECT_ROOT="$(git rev-parse --show-toplevel)"
+source "$PROJECT_ROOT/bin/resolve_darkgravity.sh" && echo "FOUND: $DARKGRAVITY_HOME"
 
 # Python import works?
 "$DARKGRAVITY_HOME/.venv/bin/python3" -c \
@@ -76,7 +102,7 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --project /tmp --stages researcher --json
 ```
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 ### ModuleNotFoundError
 ```bash
@@ -105,7 +131,7 @@ git pull origin main
 .venv/bin/pip install -e .
 ```
 
-## 7. Nuclear Recovery (Full Wipe & Reinstall)
+## 8. Nuclear Recovery (Full Wipe & Reinstall)
 
 If everything is broken beyond repair:
 
@@ -126,7 +152,7 @@ python3 -m venv "$DARKGRAVITY_HOME/.venv"
 cp /tmp/darkgravity_env_backup "$DARKGRAVITY_HOME/.env"
 ```
 
-## 8. Available Slash Commands
+## 9. Available Slash Commands
 
 | Command | What It Does |
 |:--|:--|
@@ -136,7 +162,7 @@ cp /tmp/darkgravity_env_backup "$DARKGRAVITY_HOME/.env"
 | `/darkgravity_coder` | Code generation + test fix loop |
 | `/darkgravity_swarm` | Full 4-stage pipeline |
 
-## 9. Cost & Performance
+## 10. Cost & Performance
 
 - **Free tier** (Google AI Studio): $0.00 per run
 - **Paid fallback** (OpenRouter): ~$0.01-$0.10 per run
