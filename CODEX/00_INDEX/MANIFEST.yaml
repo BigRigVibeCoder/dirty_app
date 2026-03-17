@@ -169,38 +169,6 @@ documents:
       flat-file storage, forensic query patterns, correlation IDs, and
       retention policies.
 
-  - id: GOV-008
-    path: 10_GOVERNANCE/GOV-008_SecurityStandard.md
-    title: "Security Baseline & Sandboxing Standard"
-    type: reference
-    status: ACTIVE
-    tags: [gov:foundation, gov:security, codex, sandbox]
-    agents: [all]
-    summary: >
-      Declares the VM Sandboxing and Git-Native security model. Prohibits
-      hardcoded secrets and mandates pre-commit credential screening.
-
-  - id: GOV-009
-    path: 10_GOVERNANCE/GOV-009_DataGovernance.md
-    title: "Data Governance & LLM Context Standard"
-    type: reference
-    status: ACTIVE
-    tags: [gov:foundation, gov:data, codex, privacy]
-    agents: [all]
-    summary: >
-      Classifies data into Public, Internal, and Restricted tiers. Mandates PII
-      redaction and dictates LLM provider routing constraints.
-
-  - id: GOV-011
-    path: 10_GOVERNANCE/GOV-011_PromptGovernance.md
-    title: "Prompt Governance & Integrity Standard"
-    type: reference
-    status: ACTIVE
-    tags: [gov:foundation, gov:prompt, codex, security]
-    agents: [all]
-    summary: >
-      Treats prompts as version-controlled code. Defines injection resistance
-      strategies and enforces workflow determinism.
 
   # ── 20_BLUEPRINTS ──────────────────────────────────────────────────────────
   # (empty — add project-specific blueprints here)
