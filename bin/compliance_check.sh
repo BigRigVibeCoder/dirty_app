@@ -47,23 +47,37 @@ for file in $STAGED_FILES; do
 done
 
 # -----------------------------------------------------------------------------
-# 2. Basic Secrets Scanning (Regex placeholder for Gitleaks)
+# 2. Secrets Scanning via Gitleaks
 # -----------------------------------------------------------------------------
-# Prevent accidental commitment of plaintext API keys or tokens.
-echo -e "\n${YELLOW}Scanning for exposed secrets...${NC}"
-for file in $STAGED_FILES; do
-    if [ -f "$file" ]; then
-        # Check for common credential patterns
-        if grep -q -E -i "(api_key|secret_key|password|bearer|sk-ant|sk-proj)[[:space:]]*[=:][[:space:]]*['\"].+['\"]" "$file"; then
-            
-            # Exemptions for specific docs that might literally just mention the word
-            if [[ "$file" != *GOV-008* ]] && [[ "$file" != *darkgravity.yaml* ]]; then
+# Gitleaks scans staged content for real credential patterns (API keys, tokens,
+# private keys, etc.) using its full ruleset — far more comprehensive than regex.
+echo -e "\n${YELLOW}Scanning for exposed secrets (gitleaks)...${NC}"
+if command -v gitleaks &>/dev/null; then
+    # Use --source mode which has reliable exit code: 0=clean, 1=leaks found.
+    set +e
+    GITLEAKS_OUT=$(/usr/local/bin/gitleaks detect --source . --no-banner 2>&1)
+    GITLEAKS_EXIT=$?
+    set -e
+    if [ $GITLEAKS_EXIT -ne 0 ]; then
+        echo -e "${RED}❌ SECURITY FAILURE: gitleaks detected exposed secrets.${NC}"
+        echo "$GITLEAKS_OUT"
+        echo -e "${RED}   Run 'gitleaks detect --source . --verbose' for full details.${NC}"
+        FAILED=1
+    else
+        echo -e "${GREEN}✓ No secrets detected (gitleaks scanned $(echo "$GITLEAKS_OUT" | grep -oE '[0-9]+ commits') commits).${NC}"
+    fi
+else
+    echo -e "${YELLOW}⚠️  gitleaks not found. Falling back to basic regex scan.${NC}"
+    echo -e "${YELLOW}   Install gitleaks for real coverage: https://github.com/gitleaks/gitleaks${NC}"
+    for file in $STAGED_FILES; do
+        if [ -f "$file" ]; then
+            if grep -q -E -i "(api_key|secret_key|password|bearer|sk-ant|sk-proj)[[:space:]]*[=:][[:space:]]*['\"].+['\"]" "$file"; then
                 echo -e "${RED}❌ SECURITY FAILURE: Potential exposed secret found in $file${NC}"
                 FAILED=1
             fi
         fi
-    fi
-done
+    done
+fi
 
 # -----------------------------------------------------------------------------
 # 3. Prevent self-editing of the compliance script itself without a specific tag
