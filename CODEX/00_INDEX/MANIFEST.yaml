@@ -170,120 +170,19 @@ documents:
       retention policies.
 
   # ── 20_BLUEPRINTS ──────────────────────────────────────────────────────────
-  - id: BLU-001
-    path: 20_BLUEPRINTS/BLU-001_TrainingCurriculum.md
-    title: "Agentic Architect Training Curriculum"
-    type: reference
-    status: APPROVED
-    tags: [training, curriculum, agentic-development, governance]
-    agents: [all]
-    summary: >
-      Five half-day training program (v3.1) starting March 26, 2026 at
-      Sightsource, LLC. Day 1 (Paradigm Shift), Day 2 (Cooking Show —
-      build ServiceDesk Pro web app live), Day 3 (Student VM Setup +
-      Start Building), Day 4 (Continue Building), Day 5 (Show & Tell +
-      Advanced Topics + Sales Strategy). $75/hr agreed rate.
-
-  - id: BLU-002
-    path: 20_BLUEPRINTS/BLU-002_DemoAppSpec.md
-    title: "ServiceDesk Pro — Full-Stack Web App Demo Specification"
-    type: reference
-    status: APPROVED
-    tags: [demo, specification, web-app, full-stack, training]
-    agents: [coder, tester]
-    summary: >
-      ServiceDesk Pro — full-stack web app (React + FastAPI + SQLite)
-      built live during Day 2 cooking show. Client portal with
-      dashboard, client management, service tickets, and invoices.
-      Decomposes into two branches (backend API + frontend UI) for
-      parallel agentic development. Doubles as sales proof-of-concept.
-
-  - id: BLU-003
-    path: 20_BLUEPRINTS/BLU-003_AgenticSalesStrategy.md
-    title: "Agentic Development Sales Strategy"
-    type: reference
-    status: DRAFT
-    tags: [sales, strategy, agentic-development, business-development]
-    agents: [all]
-    summary: >
-      Sales strategy bridging the Agentic Architect training into a
-      client-facing pitch. Three service tiers (Training, Embedded
-      Architect, Project Delivery), proof points, pricing framework,
-      and BD collaboration plan for Sightsource.
+  # (empty — add project-specific blueprints here)
 
   # ── 30_RUNBOOKS ────────────────────────────────────────────────────────────
-  - id: RUN-001
-    path: 30_RUNBOOKS/RUN-001_VMSetupGuide.md
-    title: "VM Setup Guide — Ubuntu Cloud VM + Tailscale + NoMachine"
+  - id: RUN-DG-001
+    path: 30_RUNBOOKS/RUN-DG-001_DarkGravity_Setup_Recovery.md
+    title: "DarkGravity Setup & Recovery Runbook"
     type: how-to
     status: APPROVED
-    tags: [infrastructure, vm, tailscale, nomachine, setup, training]
+    tags: [darkgravity, setup, recovery, runbook]
     agents: [all]
     summary: >
-      Step-by-step VM creation on GCP (primary), AWS, and Azure.
-      Installs Tailscale mesh networking and NoMachine remote desktop.
-      Copy-paste-ready commands with troubleshooting guide.
-
-  - id: RUN-002
-    path: 30_RUNBOOKS/RUN-002_StackSetupGuide.md
-    title: "Agentic Stack Setup — Antigravity + DarkGravity + Git"
-    type: how-to
-    status: APPROVED
-    tags: [infrastructure, antigravity, darkgravity, git, setup, training]
-    agents: [all]
-    summary: >
-      Installs Google Antigravity, Python/PySide6, Git/GitHub, and
-      DarkGravity on the Ubuntu VM. Includes full verification script
-      and troubleshooting for common PySide6 display issues.
-
-  - id: RUN-003
-    path: 30_RUNBOOKS/RUN-003_LabExercise.md
-    title: "Lab Exercise — Your First Agentic Sprint"
-    type: how-to
-    status: APPROVED
-    tags: [training, lab, exercise, agentic-development]
-    agents: [all]
-    summary: >
-      Hands-on lab for Days 3-4. Students fork the template, select
-      from 4 full-stack web app project options, and run the full
-      Agentic Loop. Includes step-by-step instructions and evaluation
-      rubric.
+      One-time DarkGravity engine setup and recovery procedures.
+      Clone, venv creation, API key configuration, and troubleshooting.
 
   # ── 70_RESEARCH ────────────────────────────────────────────────────────────
-  - id: RES-001
-    path: 70_RESEARCH/RES-001_ParadigmShiftDeck.md
-    title: "Paradigm Shift — PowerPoint Slide Deck Outline"
-    type: reference
-    status: APPROVED
-    tags: [training, presentation, paradigm-shift, slides]
-    agents: [all]
-    summary: >
-      24-slide PowerPoint outline for Day 1. Three acts: Identity
-      Shift (Developer → Architect), AI Evolution (Copilot → Opus 4.6),
-      Agentic Loop & Governance. Includes speaker notes and design
-      guidelines.
-
-  - id: RES-002
-    path: 70_RESEARCH/RES-002_AliCommunicationLog.md
-    title: "Communication Log — Ali Tahbaz / Sightsource Engagement"
-    type: reference
-    status: APPROVED
-    tags: [training, communication, sightsource, engagement, sales]
-    agents: [all]
-    summary: >
-      Complete record of the 11-email thread (Mar 4-9, 2026) between
-      David Riggins and Ali Tahbaz (Sightsource, LLC). Documents agreed
-      terms ($75/hr, 5 half-days, Mar 26 start), team assessment, and
-      open items including ongoing contract and sales/BD collaboration.
-
-  - id: RES-003
-    path: 70_RESEARCH/RES-003_AliEmailDraft.md
-    title: "Draft Email — Training Prep Questions & Action Items for Ali"
-    type: reference
-    status: DRAFT
-    tags: [training, communication, sightsource, email-draft]
-    agents: [all]
-    summary: >
-      Ready-to-send email to Ali covering team assessment questions,
-      business/sales questions for guinea pig strategy, and mutual
-      action items before March 26.
+  # (empty — add project-specific research docs here)
