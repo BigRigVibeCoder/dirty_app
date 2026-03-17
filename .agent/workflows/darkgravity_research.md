@@ -25,7 +25,6 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --request "RESEARCH_TOPIC_HERE" \
   --project "TARGET_PROJECT_PATH" \
   --stages researcher \
-  --context-files path/to/doc1.md path/to/doc2.md \
   --json
 ```
 
@@ -33,18 +32,26 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 - `--request`: The user's research topic (natural language, quoted)
 - `--project`: Absolute path to the target project directory
 - `--stages researcher`: Always just `researcher` for this workflow
-- `--context-files`: Optional, relative paths from project root
+- `--context-files`: Optional, relative paths from project root for reference docs
 - `--json`: Always include for structured output parsing
+- `--config`: Optional, config YAML profile (default: `config/darkgravity.yaml`; use `config/darkgravity_cheap.yaml` for budget runs)
+- `--web-search`: Optional, enable live web research (requires `pip install darkgravity[web]`)
+- `--output PATH`: Optional, copy the final output markdown to a specified file path
+- `--report [PATH]`: Optional, generate a trace report; pass a path to copy it somewhere specific
+- `--quiet`: Optional, suppress the progress UI (useful when piping output)
+- `--verbose`: Optional, show DEBUG-level console output
+- `--log-level LEVEL`: Optional, set SQLite trace DB level (`TRACE`, `DEBUG`, `INFO`, `WARNING`, `ERROR`)
 
 5. Parse the JSON result and present `researcher_output` in a well-formatted manner.
    Include `elapsed_s` and token counts as a summary footer.
 
-6. Do NOT proceed to additional stages unless the user explicitly asks.
+6. If `--output` was used, confirm the output file path to the user.
 
-## Example
+7. Do NOT proceed to additional stages unless the user explicitly asks.
 
-User: `/darkgravity_research quantum error correction breakthroughs 2026`
+## Examples
 
+### Basic research
 ```bash
 DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
@@ -53,8 +60,38 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --stages researcher --json
 ```
 
+### Research with web search and output file
+```bash
+DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
+bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
+  --request "Research latest vLLM performance benchmarks" \
+  --project /home/user/Documents/my-project \
+  --stages researcher \
+  --web-search \
+  --output /home/user/Documents/my-project/CODEX/70_RESEARCH/RES-001_vLLM_Benchmarks.md \
+  --report \
+  --json
+```
+
+### Budget research with cheap config
+```bash
+DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
+bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
+  --config config/darkgravity_cheap.yaml \
+  --request "Survey edge deployment frameworks" \
+  --project /home/user/Documents/my-project \
+  --stages researcher --json
+```
+
+## Output Files
+
+The pipeline writes output to `.darkgravity/sessions/` inside the project directory.
+Use `--output` to copy the final markdown to a more convenient location.
+Use `--report` to generate a trace report showing token usage, model cascades, and timing.
+
 ## Troubleshooting
 
 - If `ENGINE_MISSING`: run `/darkgravity_setup` first
 - If "ModuleNotFoundError": run `cd "$DARKGRAVITY_HOME" && .venv/bin/pip install -e .`
 - If API key errors: check `$DARKGRAVITY_HOME/.env`
+- If `--web-search` fails: run `cd "$DARKGRAVITY_HOME" && .venv/bin/pip install -e ".[web]"`

@@ -33,7 +33,13 @@ python3 -m venv "$DARKGRAVITY_HOME/.venv"
 "$DARKGRAVITY_HOME/.venv/bin/pip" install -e "$DARKGRAVITY_HOME"
 ```
 
-4. Configure API keys. Ask the user for their Google AI Studio API key, then write it:
+4. **(Optional)** Install web search extras for the `--web-search` flag:
+```bash
+DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
+"$DARKGRAVITY_HOME/.venv/bin/pip" install -e "$DARKGRAVITY_HOME[web]"
+```
+
+5. Configure API keys. Ask the user for their Google AI Studio API key, then write it:
 ```bash
 DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 cat > "$DARKGRAVITY_HOME/.env" << 'EOF'
@@ -48,7 +54,7 @@ EOF
 
 **IMPORTANT**: Replace `REPLACE_WITH_USER_KEY` with the actual key provided by the user.
 
-5. Verify the installation:
+6. Verify the installation:
 ```bash
 DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 "$DARKGRAVITY_HOME/.venv/bin/python3" -c "from darkgravity.engine.pipeline import Pipeline; print('DarkGravity OK')"
@@ -56,8 +62,20 @@ DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 
 Expected output: `DarkGravity OK`
 
-6. Report to the user:
+7. Verify config files exist:
+```bash
+DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
+ls -la "$DARKGRAVITY_HOME/config/darkgravity.yaml" "$DARKGRAVITY_HOME/config/darkgravity_cheap.yaml"
+```
+
+Both config profiles should be present:
+- `darkgravity.yaml` — standard config (default)
+- `darkgravity_cheap.yaml` — budget-friendly config for lower-cost runs
+
+8. Report to the user:
    - Installation location: `$DARKGRAVITY_HOME`
+   - Config profiles: `darkgravity.yaml` (standard), `darkgravity_cheap.yaml` (budget)
+   - Web search: installed if step 4 was run, otherwise `--web-search` will not work
    - Available workflows: `/darkgravity_research`, `/darkgravity_architect`, `/darkgravity_coder`, `/darkgravity_swarm`
    - Remind them to set `DARKGRAVITY_HOME` in their shell profile if using a non-default location
 
@@ -67,3 +85,4 @@ Expected output: `DarkGravity OK`
 - If clone fails (private repo): ensure SSH keys or token are configured for GitHub
 - To reinstall: `rm -rf "$DARKGRAVITY_HOME"` and run this workflow again
 - To use a custom location: `export DARKGRAVITY_HOME=/your/path` before running
+- If `--web-search` fails later: re-run step 4 to install web extras

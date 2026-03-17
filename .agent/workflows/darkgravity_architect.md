@@ -29,18 +29,25 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 - `--request`: The user's design/architecture request (quoted)
 - `--project`: Absolute path to the target project directory
 - `--stages architect`: Always just `architect` for this workflow
-- `--context-files`: Optional, for reference specs or docs
+- `--context-files`: Optional, for reference specs or docs (paths relative to project root)
 - `--json`: Always include for structured output parsing
+- `--config`: Optional, config YAML profile (default: `config/darkgravity.yaml`; use `config/darkgravity_cheap.yaml` for budget runs)
+- `--output PATH`: Optional, copy the final output markdown to a specified file path
+- `--report [PATH]`: Optional, generate a trace report; pass a path to copy it somewhere specific
+- `--quiet`: Optional, suppress the progress UI (useful when piping output)
+- `--verbose`: Optional, show DEBUG-level console output
+- `--log-level LEVEL`: Optional, set SQLite trace DB level (`TRACE`, `DEBUG`, `INFO`, `WARNING`, `ERROR`)
 
 4. Present the architect's output — typically a structured task backlog
    with phases, file layouts, and implementation details.
 
-5. Do NOT proceed to coder/tester unless the user explicitly asks.
+5. If `--output` was used, confirm the output file path to the user.
 
-## Example
+6. Do NOT proceed to coder/tester unless the user explicitly asks.
 
-User: `/darkgravity_architect Design a plugin system for the renderer`
+## Examples
 
+### Basic architecture request
 ```bash
 DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
@@ -48,6 +55,24 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --project /home/user/Documents/my-project \
   --stages architect --json
 ```
+
+### With context files and output
+```bash
+DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
+bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
+  --request "Design the database schema based on the spec" \
+  --project /home/user/Documents/my-project \
+  --stages architect \
+  --context-files CODEX/20_BLUEPRINTS/BLU-001_Spec.md \
+  --output /home/user/Documents/my-project/CODEX/20_BLUEPRINTS/BLU-002_DatabaseDesign.md \
+  --json
+```
+
+## Output Files
+
+The pipeline writes output to `.darkgravity/sessions/` inside the project directory.
+Use `--output` to copy the final markdown to a more convenient location.
+Use `--report` to generate a trace report showing token usage, model cascades, and timing.
 
 ## Troubleshooting
 

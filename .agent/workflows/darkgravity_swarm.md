@@ -29,10 +29,17 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 **Parameter rules (no `--stages` = all 4 run):**
 - `--request`: The user's full request (quoted)
 - `--project`: Absolute path to the target project directory
-- `--context-files`: Optional, for reference docs or specs
+- `--context-files`: Optional, for reference docs or specs (paths relative to project root)
 - `--max-fix-attempts`: Default 3
 - `--json`: Always include for structured output parsing
 - Do NOT pass `--stages` — omitting it runs all 4
+- `--config`: Optional, config YAML profile (default: `config/darkgravity.yaml`; use `config/darkgravity_cheap.yaml` for budget runs)
+- `--web-search`: Optional, enable live web research for the researcher stage (requires `pip install darkgravity[web]`)
+- `--output PATH`: Optional, copy the final output markdown to a specified file path
+- `--report [PATH]`: Optional, generate a trace report; pass a path to copy it somewhere specific. **Highly recommended for full pipeline runs** to audit token usage and model cascades.
+- `--quiet`: Optional, suppress the progress UI (useful when piping output)
+- `--verbose`: Optional, show DEBUG-level console output
+- `--log-level LEVEL`: Optional, set SQLite trace DB level (`TRACE`, `DEBUG`, `INFO`, `WARNING`, `ERROR`)
 
 4. Parse the JSON result and present:
    - `status` and `elapsed_s`
@@ -44,7 +51,10 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
    - `total_cost_usd`
    - Any `errors`
 
-5. Do NOT make additional changes unless the user explicitly asks.
+5. If `--output` was used, confirm the output file path to the user.
+   If `--report` was used, share the trace report location.
+
+6. Do NOT make additional changes unless the user explicitly asks.
 
 ## Important Notes
 
@@ -53,10 +63,9 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
 - Coder+Tester run in a fix loop (up to `max_fix_attempts`)
 - Cost is typically $0.00-$0.10 using free models with paid fallback
 
-## Example
+## Examples
 
-User: `/darkgravity_swarm Add JWT authentication to the Express API`
-
+### Basic full pipeline
 ```bash
 DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
 bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
@@ -65,9 +74,40 @@ bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
   --max-fix-attempts 3 --json
 ```
 
+### Full pipeline with web search, report, and output
+```bash
+DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
+bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
+  --request "Implement a caching layer using Redis best practices" \
+  --project /home/user/Documents/my-project \
+  --web-search \
+  --max-fix-attempts 5 \
+  --output /home/user/Documents/my-project/CODEX/70_RESEARCH/swarm_output.md \
+  --report /home/user/Documents/my-project/CODEX/40_VERIFICATION/ \
+  --json
+```
+
+### Budget run with cheap config
+```bash
+DARKGRAVITY_HOME="${DARKGRAVITY_HOME:-$HOME/.darkgravity-engine}"
+bash "$DARKGRAVITY_HOME/bin/run_pipeline.sh" \
+  --config config/darkgravity_cheap.yaml \
+  --request "Add input validation to all API endpoints" \
+  --project /home/user/Documents/my-project \
+  --max-fix-attempts 3 --json
+```
+
+## Output Files
+
+The pipeline writes output to `.darkgravity/sessions/` inside the project directory.
+Use `--output` to copy the final markdown to a more convenient location.
+Use `--report` to generate a trace report showing token usage, model cascades, and timing.
+
 ## Troubleshooting
 
 - If `ENGINE_MISSING`: run `/darkgravity_setup` first
 - If "ModuleNotFoundError": run `cd "$DARKGRAVITY_HOME" && .venv/bin/pip install -e .`
 - If API key errors: check `$DARKGRAVITY_HOME/.env`
 - If timeout: increase `--max-fix-attempts` or run individual stages
+- If `--web-search` fails: run `cd "$DARKGRAVITY_HOME" && .venv/bin/pip install -e ".[web]"`
+- To debug issues: add `--verbose --log-level TRACE --report` for full diagnostic capture
