@@ -6,8 +6,8 @@ status: APPROVED
 owner: architect
 agents: [all]
 created: 2026-03-04
-updated: 2026-03-04
-version: 1.0.0
+updated: 2026-03-18
+version: 2.0.0
 ---
 
 > **BLUF:** This is the single entry point for all project documentation. Humans start here. Agents read `MANIFEST.yaml`.
@@ -36,6 +36,18 @@ Welcome to the project knowledge base. This documentation system is designed for
 
 ---
 
+## 05. PROJECT — *The Active State*
+
+> Active project management state. Roadmap, sprints, backlog. The operational layer of the CODEX OS.
+
+| ID | Title | Type | Status |
+|:---|:------|:-----|:-------|
+| *(empty — add PRJ-, SPR-, BCK- docs when your project starts)* | | | |
+
+**Category Codes**: `PRJ` (Project Roadmap), `SPR` (Sprint), `BCK` (Backlog)
+
+---
+
 ## 10. GOVERNANCE — *The Laws*
 
 > Standards, protocols, coding rules, architecture decisions. These docs **govern** how agents and humans operate.
@@ -43,6 +55,12 @@ Welcome to the project knowledge base. This documentation system is designed for
 | ID | Title | Type | Status |
 |:---|:------|:-----|:-------|
 | [GOV-001](../10_GOVERNANCE/GOV-001_DocumentationStandard.md) | Documentation Standard | reference | APPROVED |
+| [GOV-002](../10_GOVERNANCE/GOV-002_TestingProtocol.md) | Testing Protocol | reference | APPROVED |
+| [GOV-003](../10_GOVERNANCE/GOV-003_CodingStandard.md) | Coding Standard | reference | APPROVED |
+| [GOV-004](../10_GOVERNANCE/GOV-004_ErrorHandlingProtocol.md) | Error Handling Protocol | reference | APPROVED |
+| [GOV-005](../10_GOVERNANCE/GOV-005_AgenticDevelopmentLifecycle.md) | Agentic Development Lifecycle | reference | APPROVED |
+| [GOV-006](../10_GOVERNANCE/GOV-006_LoggingSpecification.md) | Logging Specification | reference | APPROVED |
+| [GOV-007](../10_GOVERNANCE/GOV-007_AgenticProjectManagement.md) | Agentic Project Management Standard | reference | APPROVED |
 
 **Category Codes**: `GOV` (Governance), `ADR` (Architecture Decision Record)
 
@@ -54,9 +72,10 @@ Welcome to the project knowledge base. This documentation system is designed for
 
 | ID | Title | Type | Status |
 |:---|:------|:-----|:-------|
-| *(empty — add specs as the project grows)* | | | |
+| [BLU-020](../20_BLUEPRINTS/BLU-020_CODEX_System_Blueprint.md) | CODEX System Blueprint | explanation | DRAFT |
+| *(add BLU- design specs and CON- contracts as project grows)* | | | |
 
-**Category Codes**: `BLU` (Blueprint/Spec), `API` (API Contract)
+**Category Codes**: `BLU` (Blueprint/Spec), `CON` (Contract/Interface)
 
 ---
 
@@ -66,7 +85,7 @@ Welcome to the project knowledge base. This documentation system is designed for
 
 | ID | Title | Type | Status |
 |:---|:------|:-----|:-------|
-| *(empty — add runbooks as the project grows)* | | | |
+| [RUN-DG-001](../30_RUNBOOKS/RUN-DG-001_DarkGravity_Setup_Recovery.md) | DarkGravity Setup & Recovery Guide | how-to | APPROVED |
 
 **Category Codes**: `RUN` (Runbook/Guide), `DEP` (Deployment)
 
@@ -130,6 +149,20 @@ Welcome to the project knowledge base. This documentation system is designed for
 
 ---
 
+## 80. AGENTS — *The Team*
+
+> Agent role definitions. Spin up Architect, Developer, or Tester agents from these templates.
+
+| ID | Title | Type | Status |
+|:---|:------|:-----|:-------|
+| [AGT-001](../80_AGENTS/AGT-001_Architect_Agent.md) | Architect Agent — Role Definition | reference | APPROVED |
+| [AGT-002](../80_AGENTS/AGT-002_Developer_Agent.md) | Developer Agent — Role Definition | reference | APPROVED |
+| [AGT-003](../80_AGENTS/AGT-003_Tester_Agent.md) | Tester Agent — Role Definition | reference | APPROVED |
+
+**Category Codes**: `AGT` (Agent Definition)
+
+---
+
 ## Templates
 
 | Template | Diátaxis Type | Use When |
@@ -138,6 +171,9 @@ Welcome to the project knowledge base. This documentation system is designed for
 | [template_how-to.md](../_templates/template_how-to.md) | How-To | Writing step-by-step procedures to solve a specific problem |
 | [template_tutorial.md](../_templates/template_tutorial.md) | Tutorial | Teaching through a guided learning experience |
 | [template_explanation.md](../_templates/template_explanation.md) | Explanation | Explaining concepts, architecture, design decisions |
+| [template_sprint.md](../_templates/template_sprint.md) | SPR- Sprint | Creating a new sprint document |
+| [template_contract.md](../_templates/template_contract.md) | CON- Contract | Defining an interface contract |
+| [template_project_roadmap.md](../_templates/template_project_roadmap.md) | PRJ- Roadmap | Writing the project vision and delivery phases |
 
 ---
 

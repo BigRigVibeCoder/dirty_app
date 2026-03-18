@@ -22,10 +22,16 @@
 
 schema_version: "1.0.0"
 project: "agentic-architect-template"
-generated: "2026-03-09"
+generated: "2026-03-18"
 
 # ── Area Definitions ──────────────────────────────────────────────────────────
 areas:
+  - number: 5
+    name: PROJECT
+    slug: project
+    description: "Active project state — roadmap, sprints, backlog"
+    category_codes: [PRJ, SPR, BCK]
+
   - number: 10
     name: GOVERNANCE
     slug: governance
@@ -68,6 +74,12 @@ areas:
     description: "Whitepapers, investigations, POCs, literature reviews"
     category_codes: [RES, POC]
 
+  - number: 80
+    name: AGENTS
+    slug: agents
+    description: "Agent role definitions — Architect, Developer, Tester templates"
+    category_codes: [AGT]
+
   - number: 90
     name: ARCHIVE
     slug: archive
@@ -88,6 +100,9 @@ documents:
     summary: >
       Single entry point for all project documentation.
       Humans browse here. Agents read MANIFEST.yaml.
+
+  # ── 05_PROJECT ─────────────────────────────────────────────────────────────
+  # (empty — add PRJ-, SPR-, BCK- docs as your project starts)
 
   # ── 10_GOVERNANCE ───────────────────────────────────────────────────────────
   - id: GOV-001
@@ -169,21 +184,91 @@ documents:
       flat-file storage, forensic query patterns, correlation IDs, and
       retention policies.
 
+  - id: GOV-007
+    path: 10_GOVERNANCE/GOV-007_AgenticProjectManagement.md
+    title: "Agentic Project Management Standard"
+    type: reference
+    status: APPROVED
+    tags: [governance, standards, project-management, workflow, agentic-development]
+    agents: [all]
+    summary: >
+      Defines CODEX as the Markdown OS for project management. Covers the
+      three-tier hierarchy (Human → Architect → Developer/Tester), document
+      taxonomy (PRJ/SPR/BLU/CON/DEF/AGT), sprint lifecycle, discrepancy
+      resolution protocol, and agent reading order.
 
   # ── 20_BLUEPRINTS ──────────────────────────────────────────────────────────
-  # (empty — add project-specific blueprints here)
+  - id: BLU-020
+    path: 20_BLUEPRINTS/BLU-020_CODEX_System_Blueprint.md
+    title: "CODEX System Blueprint"
+    type: explanation
+    status: DRAFT
+    tags: [governance, documentation, standards, architecture, workflow]
+    agents: [all]
+    summary: >
+      Explains how the CODEX documentation engine works — dual-audience design,
+      area architecture, three discovery mechanisms (MANIFEST, TAG_TAXONOMY,
+      README), governance stack, compliance workflows, and DarkGravity swarm
+      integration. Template orientation doc.
 
   # ── 30_RUNBOOKS ────────────────────────────────────────────────────────────
   - id: RUN-DG-001
     path: 30_RUNBOOKS/RUN-DG-001_DarkGravity_Setup_Recovery.md
-    title: "DarkGravity Setup & Recovery Runbook"
+    title: "DarkGravity Setup & Recovery Guide"
     type: how-to
     status: APPROVED
-    tags: [darkgravity, setup, recovery, runbook]
-    agents: [all]
+    tags: [darkgravity, setup, recovery, workflow]
+    agents: [coder, researcher, architect]
     summary: >
-      One-time DarkGravity engine setup and recovery procedures.
-      Clone, venv creation, API key configuration, and troubleshooting.
+      Install, configure, and recover the DarkGravity multi-agent swarm engine.
+      Covers fresh install, auto-discovery via resolve_darkgravity.sh,
+      API key setup, troubleshooting, and nuclear recovery.
+
+  # ── 40_VERIFICATION ────────────────────────────────────────────────────────
+  # (empty — add project-specific verification docs here)
+
+  # ── 50_DEFECTS ─────────────────────────────────────────────────────────────
+  # (empty — add project-specific defect reports here)
+
+  # ── 60_EVOLUTION ───────────────────────────────────────────────────────────
+  # (empty — add project-specific evolution docs here)
 
   # ── 70_RESEARCH ────────────────────────────────────────────────────────────
   # (empty — add project-specific research docs here)
+
+  # ── 80_AGENTS ──────────────────────────────────────────────────────────────
+  - id: AGT-001
+    path: 80_AGENTS/AGT-001_Architect_Agent.md
+    title: "Architect Agent — Role Definition"
+    type: reference
+    status: APPROVED
+    tags: [governance, agent-instructions, project-management, agentic-development, workflow]
+    agents: [architect]
+    summary: >
+      Defines the Architect Agent role: owns CODEX, manages Developer and Tester
+      agents, audits code against contracts, resolves discrepancies with Human.
+      Does not write feature code. Includes reading order and primary workflows.
+
+  - id: AGT-002
+    path: 80_AGENTS/AGT-002_Developer_Agent.md
+    title: "Developer Agent — Role Definition"
+    type: reference
+    status: APPROVED
+    tags: [governance, agent-instructions, project-management, agentic-development, coding]
+    agents: [coder]
+    summary: >
+      Defines the Developer Agent role: executes sprint tasks against blueprints
+      and contracts, proposes contract changes via EVO- docs, reports blockers
+      upstream. Technology-stack agnostic.
+
+  - id: AGT-003
+    path: 80_AGENTS/AGT-003_Tester_Agent.md
+    title: "Tester Agent — Role Definition"
+    type: reference
+    status: APPROVED
+    tags: [governance, agent-instructions, project-management, agentic-development, testing, verification]
+    agents: [tester]
+    summary: >
+      Defines the Tester Agent role: independently verifies developer output
+      against contracts, files DEF- defect reports to Architect, issues
+      pass/fail verdicts for sprint closure. No direct communication with Developer.

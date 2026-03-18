@@ -41,6 +41,8 @@ documentation:
     description: "Starting point for humans or agents"
   - tag: navigation
     description: "Navigation aids, wayfinding, document discovery"
+  - tag: codex
+    description: "CODEX documentation system — structure, areas, discovery mechanisms"
 
 # ── Architecture ──────────────────────────────────────────────────────────────
 architecture:
@@ -77,6 +79,12 @@ development:
     description: "Version control, branching, merge strategies"
   - tag: project-management
     description: "Agentic development lifecycle, sprints, checkpoints, work item tracking"
+  - tag: sprint
+    description: "Sprint document — discrete unit of agent work with tasks and acceptance criteria"
+  - tag: backlog
+    description: "Prioritized product/feature backlog managed by Architect Agent"
+  - tag: contract
+    description: "Interface contract — binding rules for how components communicate"
 
 # ── Testing & Verification ────────────────────────────────────────────────────
 testing:
@@ -139,6 +147,8 @@ evolution:
 agents:
   - tag: agent-instructions
     description: "Instructions specifically for AI agents"
+  - tag: agent-definition
+    description: "Agent role definition — scope, responsibilities, and workflows for a specific agent type"
   - tag: context
     description: "Project context, onboarding information"
   - tag: workflow

@@ -1,18 +1,20 @@
 ---
 id: RUN-DG-001
 title: "DarkGravity Setup & Recovery Guide"
-type: runbook
-status: active
+type: how-to
+status: APPROVED
+owner: architect
 version: "1.0.0"
 created: "2026-03-10"
-tags: [darkgravity, setup, recovery, swarm]
+updated: "2026-03-18"
+tags: [darkgravity, setup, recovery, workflow]
 agents: [coder, researcher, architect]
 related: []
 ---
 
-# DarkGravity Setup & Recovery Guide
+> **BLUF:** Install, configure, and recover the DarkGravity multi-agent swarm engine. Covers fresh install, auto-discovery via `bin/resolve_darkgravity.sh`, API key setup, troubleshooting, and nuclear recovery.
 
-> Everything you need to install, configure, troubleshoot, and recover DarkGravity.
+# DarkGravity Setup & Recovery Guide
 
 ## 1. What Is DarkGravity?
 
