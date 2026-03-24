@@ -6,10 +6,10 @@ status: APPROVED
 owner: architect
 agents: [all]
 tags: [governance, standards, project-management, workflow, agentic-development]
-related: [GOV-001, GOV-005, BLU-020]
+related: [GOV-001, GOV-005, GOV-008, BLU-020]
 created: 2026-03-18
-updated: 2026-03-18
-version: 1.0.0
+updated: 2026-03-24
+version: 2.0.0
 ---
 
 > **BLUF:** CODEX is the project management operating system. Markdown files are the database. The Architect Agent is the project manager. Forget Jira. Agents read, write, and execute against this file structure at machine speed — no human-paced ticket tools required.
@@ -76,6 +76,7 @@ See `80_AGENTS/AGT-001_Architect_Agent.md` for full definition.
 - Files `DEF-` defect reports for code violations
 - Proposes contract updates → Human approves → propagates downstream
 - **Does not write code.** Generates work assignments and discrepancy reports only.
+- **Has its own backlog** (`BCK-002`) — audit, infra, deploy, CODEX maintenance
 
 ### 2.3 The Developer Agent Role
 
@@ -104,7 +105,7 @@ The complete vocabulary of agentic project management:
 |:-----|:-----|:-----------------|:------------|:------|
 | `PRJ-` | `05_PROJECT/` | Initiative / Epic | High-level project roadmap and vision | Human |
 | `SPR-` | `05_PROJECT/` | Sprint | Discrete sprint with tasks, assignees, status | Architect |
-| `BCK-` | `05_PROJECT/` | Backlog | Prioritized feature backlog | Architect + Human |
+| `BCK-` | `05_PROJECT/` | Backlog | Prioritized feature backlog (BCK-001 = dev, BCK-002 = architect) | Architect + Human |
 | `BLU-` | `20_BLUEPRINTS/` | Story / Spec | Design specification for a feature or component | Architect |
 | `CON-` | `20_BLUEPRINTS/` | API Definition | Interface contract — the binding rules of the road | Architect + Human |
 | `EVO-` | `60_EVOLUTION/` | Feature Request | Proposed enhancements, originating from Human or Developer | Any |
@@ -195,6 +196,7 @@ When a new agent session starts, read CODEX in this order:
 **Architect Agent additionally reads:**
 - All active `SPR-NNN.md` docs to track team state
 - All `CON-NNN.md` docs to perform continuous auditing
+- `BCK-002_ArchitectBacklog.md` — own work stream
 
 ---
 
@@ -222,12 +224,111 @@ Each code repo's agent reads CODEX from the submodule. The Architect Agent opera
 When bootstrapping a new project using this template:
 
 1. **Human writes** `05_PROJECT/PRJ-001_Roadmap.md` (vision and goals)
-2. **Architect Agent reads** the roadmap and creates `05_PROJECT/BCK-001_Backlog.md`
-3. **Architect Agent creates** `20_BLUEPRINTS/CON-001...` contracts for all interfaces
-4. **Architect Agent spins up** Developer Agents using `80_AGENTS/AGT-002_Developer_Agent.md` as the jump-off template
-5. **Architect creates** `SPR-001.md` and assigns tasks to Developer Agents
-6. **Developer Agents execute**, committing code against the contracts
-7. **Architect audits** and loops the discrepancy protocol (§5) as needed
+2. **Architect + Human complete** `10_GOVERNANCE/GOV-008_InfrastructureAndOperations.md` (infra decisions)
+3. **Architect Agent reads** the roadmap and creates `05_PROJECT/BCK-001_Backlog.md`
+4. **Architect Agent creates** `20_BLUEPRINTS/CON-001...` contracts for all interfaces
+5. **Architect Agent creates** project-specific boot docs (`AGT-002-FE`, `AGT-003-BE`, etc.)
+6. **Architect creates** ALL sprint docs up front (`SPR-001` through `SPR-NNN`)
+7. **Architect creates** own backlog (`BCK-002`) and own first sprint (`SPR-001-ARCH`)
+8. **Architect Agent spins up** Developer Agents using project-specific boot docs
+9. **Developer Agents execute**, committing code against the contracts
+10. **Architect audits** (using VER-001 checklist) and loops the discrepancy protocol (§5) as needed
+
+---
+
+## 9. Lessons Learned — Agentic PM Improvements
+
+> These improvements were discovered during real multi-agent builds and are now codified into the standard.
+
+### 9.1 Agent-Specific Boot Documents
+
+Generic agent role definitions (`AGT-002`) are insufficient for real projects. Each agent needs a **project-specific boot doc** (e.g., `AGT-002-FE`, `AGT-003-BE`) containing:
+
+- VM name, repo URL, service port, database name
+- Full tech stack table
+- Ordered CODEX reading sequence (which docs, in what order)
+- Which contracts are binding (with section references)
+- Database ownership (which tables this agent creates/owns)
+- Governance compliance checklist
+- Communication protocol (how to report back, what NOT to do)
+
+**Rule:** The Architect creates agent-specific boot docs as part of sprint planning, not as an afterthought. These docs ARE the agent's onboarding — equivalent to briefing a new hire. Use `_templates/template_agent_boot.md`.
+
+### 9.2 Infrastructure Governance Conversations
+
+Architecture documents (BLU-) assume an idealized environment. Before sprint planning, the Architect MUST have an **infrastructure governance conversation** with the Human to resolve operational reality:
+
+- Cloud Run vs. VM deployment
+- Managed DB vs. self-managed
+- Multi-repo vs. monorepo
+- Shared types strategy
+- File storage model
+
+The output of this conversation becomes `GOV-008` and it overrides BLU- assumptions.
+
+**Rule:** Architecture + Infrastructure conversation → GOV-008 → THEN task backlog. Never create the backlog before resolving infrastructure.
+
+### 9.3 Governance Compliance From Task One
+
+Testing, error handling, and logging are NOT late-phase polish items. Every sprint document includes a **mandatory compliance table** mapping GOV docs to specific deliverables for that sprint.
+
+**Rule:** A task that works but violates governance gets a `DEF-` defect report. Compliance is an acceptance criterion, not a checkbox.
+
+### 9.4 Multi-Contract Architecture
+
+A single `CON-001` is rarely sufficient. Each **interface boundary** should have its own contract:
+
+| Contract | What It Defines |
+|:---------|:----------------|
+| CON-001 | HOW services communicate (transport, auth, error shapes) |
+| CON-002 | WHAT the API looks like (routes, schemas, validation) |
+
+### 9.5 Architect as Integration Tester
+
+Developer agents test their own code (unit, integration). The Architect tests the **system**:
+
+| Level | Who Tests | What They Test |
+|:------|:----------|:---------------|
+| Unit/Integration | Developer Agent | Own code against own tests |
+| Contract Compliance | **Architect** | Frontend calls match Backend routes |
+| E2E | **Architect** | Full user workflows across both services |
+| Performance | **Architect** | System under load |
+
+### 9.6 Full Sprint Visibility
+
+All sprints should be created up front (not just-in-time) so that:
+- Agents can see the full project scope
+- Dependencies between sprints are visible
+- The Human can audit the complete plan
+- Sprints can be adjusted as issues emerge
+
+**Rule:** Create all sprint docs during planning. Sprint docs are living documents — adjust them as you learn.
+
+### 9.7 Adaptation Tables
+
+When an architecture document assumes managed cloud services but the actual deployment is different, create an **adaptation table** in GOV-008.
+
+### 9.8 MANIFEST.yaml as Agent Onboarding Gate
+
+MANIFEST.yaml is the first file every agent reads. If it's stale, agents won't find project documents. The Architect MUST:
+
+1. Update MANIFEST.yaml every time a document is created
+2. Verify `project:` field matches the actual project name
+3. Ensure all category codes are listed (including `CON` in blueprints)
+4. Write accurate summaries — agents filter by summary content
+
+**Rule:** A stale MANIFEST is a broken project. Treat it as a deployment blocker.
+
+### 9.9 Architect Has Its Own Backlog
+
+The Architect is not idle while developers build. The Architect has parallel work:
+- Pre-staging production infrastructure
+- Creating audit checklists and compliance tooling
+- Running contract compliance tests at sprint boundaries
+- Deploying to production after successful audits
+- Maintaining CODEX documents and MANIFEST
+
+Use `BCK-002` for the architect backlog and `SPR-NNN-ARCH` for architect sprints.
 
 ---
 
