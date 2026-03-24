@@ -34,7 +34,7 @@ version: 1.0.0
 | **GOV-002** | [specific testing requirement] |
 | **GOV-003** | [specific coding standard requirement] |
 | **GOV-004** | [specific error handling requirement] |
-| **GOV-005** | Branch: `feature/SPR-NNN-TXXX-description`. Commit: `feat(SPR-NNN): description`. |
+| **GOV-005** | Branch: `feature/SPR-NNN-description` (one per sprint). Commits: `feat(SPR-NNN): T-XXX description`. |
 | **GOV-006** | [specific logging requirement] |
 | **GOV-007** | Task status updated. Blockers → `DEF-` doc. |
 | **GOV-008** | [specific infra requirement] |

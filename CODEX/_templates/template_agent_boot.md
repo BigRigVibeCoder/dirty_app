@@ -82,17 +82,45 @@ You are responsible for creating and maintaining these tables:
 
 ---
 
-## 6. Governance Compliance Checklist
+## 6. Governance Compliance — HARD RULES
 
-Every task you complete MUST satisfy:
+> [!CAUTION]
+> These are not optional. The Architect WILL reject your branch if any rule is violated.
+> The `/git_commit` workflow enforces lint/typecheck/test gates before every commit.
+
+Every task you complete MUST satisfy ALL of the following:
+
+### Testing (GOV-002) — MANDATORY
+
+**Every new source file MUST have a corresponding test file.** This is not negotiable.
+
+| You create... | You MUST also create... |
+|:-------------|:-----------------------|
+| `src/services/foo.ts` | `src/services/foo.test.ts` |
+| `src/routes/bar.ts` | `src/routes/bar.test.ts` |
+| `src/plugins/auth.ts` | `src/plugins/auth.test.ts` |
+
+- Test happy path AND error paths (validation, auth, not found, edge cases).
+- Run `npm run test` — ALL tests must pass. "Existing tests pass" is NOT sufficient if you added new code without new tests.
+- The Architect audits test coverage. Zero tests for new code = automatic rejection.
+
+### Other Governance
 
 - [ ] **GOV-001**: TSDoc/JSDoc on all exported functions. README updated.
-- [ ] **GOV-002**: Tests written and passing. Coverage meets thresholds.
 - [ ] **GOV-003**: TypeScript strict. No `any`. Complexity ≤10.
 - [ ] **GOV-004**: Structured error responses. No unhandled rejections.
-- [ ] **GOV-005**: Branch: `feature/SPR-NNN-TXXX-description`. Commit: `feat(SPR-NNN): description`.
+- [ ] **GOV-005**: Branch: `feature/SPR-NNN-description` (one per sprint). Commits: `feat(SPR-NNN): T-XXX description`.
 - [ ] **GOV-006**: Structured JSON logging. Correlation IDs on requests.
 - [ ] **GOV-008**: `.env.example` updated. CODEX submodule linked.
+
+### Commit Workflow
+
+Use `/git_commit` (`.agent/workflows/git_commit.md`) before every commit. It enforces:
+1. Branch name validation (GOV-005)
+2. Secrets scan — blocks if API keys, PEM blocks, or passwords detected
+3. CODEX submodule freshness (GOV-008)
+4. `npm run lint && npm run typecheck && npm run test` — all must pass
+5. Test coverage — blocks if new source files lack test files
 
 ---
 

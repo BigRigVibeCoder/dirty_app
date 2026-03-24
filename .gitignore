@@ -33,3 +33,11 @@ tmp/
 
 # DarkGravity — machine-local engine path config (never commit)
 .agent/darkgravity.conf
+
+# Secrets — NEVER commit these
+keys/
+*.pem
+*.key
+.env
+*credential*
+*secret*.json

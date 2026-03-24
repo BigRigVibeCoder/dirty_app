@@ -72,19 +72,46 @@ Verify NONE of these patterns appear in the changelist:
 | `strace.out`, `startup_trace.log` | Debug traces |
 | `.env`, `*.pem`, `*.key`, `*secret*`, `*credential*` | **Secrets / credentials** |
 
-### 2b. Secret & Credential Scan
+### 2b. Secret & Credential Scan — BLOCKING
 
-Before any commit, check for accidentally exposed secrets:
+> [!CAUTION]
+> This gate BLOCKS the commit if secrets are detected. No exceptions.
+
+Before any commit, scan staged files for exposed secrets:
 
 ```bash
-# Quick scan for common secret patterns in staged files
-git diff --cached --name-only | xargs grep -l -i -E '(api[_-]?key|password|secret|token|credential|private[_-]?key)' 2>/dev/null
+# Scan staged files for secret patterns
+SECRET_HITS=$(git diff --cached --name-only | xargs grep -l -i -E \
+  '(api[_-]?key|password|secret[_-]?key|private[_-]?key|credential)[[:space:]]*[=:][[:space:]]*["\x27]' \
+  2>/dev/null || true)
+
+# Also scan for known secret formats (API keys, tokens, PEM blocks)
+FORMAT_HITS=$(git diff --cached -U0 | grep -E \
+  '^\+.*(sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{36}|gho_[a-zA-Z0-9]{36}|glpat-[a-zA-Z0-9]{20}|xox[bpas]-[a-zA-Z0-9-]{20,}|-----BEGIN (RSA |EC )?PRIVATE KEY-----)' \
+  2>/dev/null || true)
+
+if [ -n "$SECRET_HITS" ] || [ -n "$FORMAT_HITS" ]; then
+  echo "❌ SECRET LEAK DETECTED — commit BLOCKED"
+  [ -n "$SECRET_HITS" ] && echo "Files with secret patterns:" && echo "$SECRET_HITS" | sed 's/^/  /'
+  [ -n "$FORMAT_HITS" ] && echo "Staged diffs containing secret formats:" && echo "$FORMAT_HITS" | sed 's/^/  /'
+  echo ""
+  echo "Remove secrets and use environment variables instead."
+  echo "If false positive, verify manually and document in commit message."
+  exit 1
+fi
+echo "✅ No secrets detected"
 ```
 
-If any matches are found:
-- **STOP** — Do NOT commit.
-- Review each match. If it's a real secret → remove it and use environment variables.
-- If it's a false positive (e.g., a variable name, not a value) → proceed.
+**Common false positives** (OK to proceed after manual review):
+- Variable names like `apiKey` or `secretKey` with no value assigned
+- Documentation examples with placeholder values
+- Test fixtures with fake values like `test-secret-key`
+
+**Always blocked** (no override):
+- `.env` files with real values
+- `*.pem`, `*.key` files
+- `keys/` directory contents
+- Hardcoded passwords in scripts
 
 ### 2c. Test Artifact Check
 
@@ -93,7 +120,85 @@ Identify any test-generated files:
 - Screenshots, recordings, or output files from test runs
 - Database files in test directories: `*.db`, `*.sqlite`
 
-### 2d. Action for Junk
+### 2d. Pre-Commit Quality Gate (GOV-002, GOV-003, GOV-005, GOV-008)
+
+> [!IMPORTANT]
+> These gates are **mandatory**. Do NOT bypass them without explicit Architect approval.
+
+**Branch name check (GOV-005):**
+
+```bash
+BRANCH=$(git branch --show-current)
+echo "Current branch: $BRANCH"
+```
+
+- If on `main` → STOP unless you are the Architect Agent committing governance docs.
+- Developer agents MUST be on a branch matching `feature/SPR-NNN-*` (one branch per sprint — GOV-005 §5.1).
+- Do NOT create per-task branches (e.g., `feature/SPR-004-T034-*`). Use one branch per sprint with granular commits.
+
+**CODEX submodule freshness (GOV-008):**
+
+```bash
+# Check if submodule is behind remote
+git submodule status codex 2>/dev/null || git submodule status lexflow-codex 2>/dev/null
+```
+
+- If the submodule pointer is behind remote, run `git submodule update --remote` first.
+- Working against stale governance docs is a compliance violation.
+
+**Test / lint / typecheck gate (GOV-002, GOV-003):**
+
+```bash
+# Run all quality checks (Node.js projects)
+if [ -f package.json ]; then
+  npm run lint 2>&1       || { echo "❌ LINT FAILED — fix before committing"; exit 1; }
+  npm run typecheck 2>&1  || { echo "❌ TYPECHECK FAILED — fix before committing"; exit 1; }
+  npm run test 2>&1       || { echo "❌ TESTS FAILED — fix before committing"; exit 1; }
+  echo "✅ All quality gates passed"
+fi
+```
+
+- **ALL THREE** must pass before any commit.
+- Do NOT use `--no-verify` to bypass test failures — fix the code.
+- If a test is flaky, document it in a `DEF-` report and fix the test, don't skip it.
+
+**Test coverage check (GOV-002) — CRITICAL:**
+
+> [!CAUTION]
+> "Existing tests pass" is NOT sufficient. New source files MUST have test files.
+
+For every new or modified `.ts` file in `src/`, verify a corresponding `.test.ts` file exists:
+
+```bash
+# Check that new/modified source files have corresponding test files
+MISSING_TESTS=""
+for src_file in $(git diff --cached --name-only --diff-filter=ACM | grep '^src/.*\.ts$' | grep -v '\.test\.' | grep -v '\.spec\.' | grep -v '\.d\.ts$'); do
+  test_file="${src_file%.ts}.test.ts"
+  if [ ! -f "$test_file" ]; then
+    MISSING_TESTS="${MISSING_TESTS}\n  ❌ ${src_file} → missing ${test_file}"
+  fi
+done
+
+if [ -n "$MISSING_TESTS" ]; then
+  echo "❌ TEST COVERAGE VIOLATION (GOV-002)"
+  echo "The following source files have no corresponding test file:"
+  echo -e "$MISSING_TESTS"
+  echo ""
+  echo "Every new source file MUST have a test file. This is not optional."
+  echo "STOP — write the tests before committing."
+  exit 1
+fi
+```
+
+**Exclusions** — these file types do NOT require test files:
+- `src/db/schema.ts` (schema definitions — tested via integration)
+- `src/**/index.ts` (barrel exports)
+- `src/**/*.d.ts` (type declarations)
+- Config files (`drizzle.config.ts`, `vitest.config.ts`)
+
+If a file genuinely doesn't need its own test file, the agent must explain why in the commit message body.
+
+### 2e. Action for Junk
 
 | Found in... | Action |
 |:------------|:-------|
