@@ -16,11 +16,17 @@ __pycache__/
 .venv/
 venv/
 env/
+*.egg
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
 
 # Node
 node_modules/
-dist/
-build/
 
 # Logs
 *.log
@@ -29,6 +35,7 @@ build/
 tmp/
 .tmp/
 *.pdf
+!tests/fixtures/*.pdf
 .darkgravity/
 
 # DarkGravity — machine-local engine path config (never commit)
@@ -36,6 +43,7 @@ tmp/
 
 # Secrets — NEVER commit these
 keys/
+forge-keys/
 *.pem
 *.key
 .env

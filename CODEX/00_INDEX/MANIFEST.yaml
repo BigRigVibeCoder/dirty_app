@@ -21,8 +21,8 @@
 # ============================================================================
 
 schema_version: "1.0.0"
-project: "agentic-architect-template"
-generated: "2026-03-18"
+project: "dirty-app"
+generated: "2026-03-26"
 
 # ── Area Definitions ──────────────────────────────────────────────────────────
 areas:
@@ -102,7 +102,39 @@ documents:
       Humans browse here. Agents read MANIFEST.yaml.
 
   # ── 05_PROJECT ─────────────────────────────────────────────────────────────
-  # (empty — add PRJ-, SPR-, BCK- docs as your project starts)
+  - id: PRJ-001
+    path: 05_PROJECT/PRJ-001_Roadmap.md
+    title: "DirtyApp PDF-to-Markdown Converter — Roadmap"
+    type: explanation
+    status: DRAFT
+    tags: [project-management, roadmap, governance, agentic-development]
+    agents: [all]
+    summary: >
+      Project vision and delivery plan for DirtyApp. Python CLI + FastAPI
+      service for converting scanned/digital PDFs to Markdown via OCR.
+
+  - id: BCK-001
+    path: 05_PROJECT/BCK-001_Backlog.md
+    title: "DirtyApp — Development Backlog"
+    type: reference
+    status: ACTIVE
+    tags: [project-management, backlog, workflow]
+    agents: [coder]
+    summary: >
+      Prioritized feature backlog. 14 items covering pipeline stages,
+      CLI, API, tests, and table detection.
+
+  - id: SPR-001
+    path: 05_PROJECT/SPR-001_CoreImplementation.md
+    title: "Core Implementation — PDF-to-Markdown Pipeline"
+    type: how-to
+    status: COMPLETE
+    tags: [project-management, sprint, workflow]
+    agents: [coder]
+    summary: >
+      Sprint 001 — 9 tasks delivering the full converter: scaffolding,
+      data models, classifier, extractor, OCR, structurer, renderer,
+      CLI, and FastAPI API.
 
   # ── 10_GOVERNANCE ───────────────────────────────────────────────────────────
   - id: GOV-001
@@ -198,6 +230,18 @@ documents:
       resolution protocol, and agent reading order.
 
   # ── 20_BLUEPRINTS ──────────────────────────────────────────────────────────
+  - id: BLU-001
+    path: 20_BLUEPRINTS/BLU-001_PdfConverter.md
+    title: "PDF-to-Markdown Converter — System Blueprint"
+    type: reference
+    status: APPROVED
+    tags: [architecture, blueprint, pdf, ocr, converter]
+    agents: [coder, tester]
+    summary: >
+      System blueprint for DirtyApp. 4-stage pipeline (Render → OCR →
+      Structure → Output), Python/PyMuPDF/Tesseract stack, CLI + FastAPI
+      interfaces, data models, and error handling spec.
+
   - id: BLU-020
     path: 20_BLUEPRINTS/BLU-020_CODEX_System_Blueprint.md
     title: "CODEX System Blueprint"
